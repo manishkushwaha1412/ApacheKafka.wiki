@@ -34,4 +34,35 @@ https://www.apache.org/dyn/closer.cgi?path=/kafka/3.1.0/kafka-3.1.0-src.tgz
 * Replication factor is shadow instance of streaming data to support fault tolerant 
 
 ### Start Services
+**Start Zookeeper**
+*Assume that you have downloaded and extract zip under below location 
+*D:\Manish\LearnKafka\kafka_2.12-3.1.0   then go to window folder D:\Manish\LearnKafka\kafka_2.12-3.1.0\bin\windows
+*And hit command -> zookeeper-server-start.bat {location where zookeeper property file located} note – zookeeper property file will be under D:\Manish\LearnKafka\kafka-3.1.0-src\config
+![image](https://user-images.githubusercontent.com/62668735/153765324-9d5c9fd9-38f2-4dd1-a1ba-814ebefa5018.png)
+
+**Once ZooKeeper Started we need to start Server**
+**Start Kafka Server**
+*Go to -> D:\Manish\LearnKafka\kafka_2.12-3.1.0\bin\windows and hot below command 
+*Kafka-server-start.bat D:\Manish\LearnKafka\kafka_2.12-3.1.0\config\server.properties 
+![image](https://user-images.githubusercontent.com/62668735/153765372-8019e310-c3a9-4b3c-a2bf-2e0dd4e7f963.png)
+
+**Create Topic in Kafka**
+*Go to -> D:\Manish\LearnKafka\kafka_2.12-3.1.0\bin\windows and hot below command 
+*kafka-topics.bat --create --bootstrap-server localhost:9092 --replication-factor 1 --partitions 1 -topic manish      where manish is topic name
+![image](https://user-images.githubusercontent.com/62668735/153765412-bb74146b-5d9d-4bad-b987-66ef0a69f130.png)
+
+Now All services/servers has been started and Topic has been created. Now its time to Test Kafka 
+To Test, we can create microservices which will publish message and once message is published successfully, consumer will show the same 
+
+**Create one spring boot application** 
+*publish the message, already code base has been attached to this repository
+*once message is publish we need to check message as below 
+
+![image](https://user-images.githubusercontent.com/62668735/153765522-1b7d47a4-4984-4a63-a44f-a5e65aa18db9.png)
+
+
+** Key Points** 
+*If only string is being send then we don’t need to do anything and Kafka template will take care. But if we have send Object (JSON) then we need to configure the same
+![image](https://user-images.githubusercontent.com/62668735/153765569-da84fc56-6d75-4e6f-bb58-c0bf85466f07.png)
+
  
