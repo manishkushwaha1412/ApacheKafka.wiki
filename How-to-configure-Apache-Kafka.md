@@ -1,5 +1,6 @@
 Welcome to the ApacheKafka wiki!
 
+### About Kafka
 **What is Apache Kafka**
 * Apache Kafka is distributed streaming platform 
 * Kafka is used for building real time data pipeline and streaming app. It is horizontally scalable, fault tolerant, wicked fast. 
@@ -18,5 +19,19 @@ Welcome to the ApacheKafka wiki!
 * The Kafka Connect API to build and run reusable data import/export connectors that consume (read) or produce (write) streams of events from and to external systems and applications so they can integrate with Kafka. For example, a connector to a relational database like PostgreSQL might capture every change to a set of tables. However, in practice, you typically don't need to implement your own connectors because the Kafka community already provides hundreds of ready-to-use connectors
 
 **Architecture**
+![image](https://user-images.githubusercontent.com/62668735/153763632-75c13215-9c41-4b09-911a-6b6d38ed5c02.png)
+![image](https://user-images.githubusercontent.com/62668735/153763743-203c97c5-b8fd-4214-8e7f-e2a0948f527f.png)
 
+**Download Apache Kafka**
+https://www.apache.org/dyn/closer.cgi?path=/kafka/3.1.0/kafka-3.1.0-src.tgz
+   always download binary not source code 
+
+**ZooKeeper**
+* Zookeeper is used to manage Apache kafka cluster environment 
+* We need to start zookeeper first before starting kafka server 
+
+**Replication Factor**
+* Replication factor is shadow instance of streaming data to support fault tolerant 
+
+### Start Services
  
